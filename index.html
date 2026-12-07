@@ -1,0 +1,698 @@
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف محمد وشيماء | ١٧ أكتوبر ٢٠٢٧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 35%, #191410 0%, #050506 100%);
+      color: #fef3c7;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-amiri { font-family: 'Amiri', Georgia, serif; }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stage-container {
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .tilt-wrapper {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+      position: relative;
+    }
+
+    .tilt-wrapper.auto-float {
+      animation: float3D 8s ease-in-out infinite;
+    }
+
+    @keyframes float3D {
+      0%, 100% { transform: rotateX(2.5deg) rotateY(-5deg) translateY(0); }
+      50% { transform: rotateX(-2.5deg) rotateY(5deg) translateY(-6px); }
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #d4af37 65%, #fbf5b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .card-scene {
+      width: min(370px, 91vw);
+      height: min(525px, 75dvh);
+      min-height: 455px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .card-base {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, #1c1815 0%, #09090b 75%, #000000 100%);
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 0 32px rgba(212, 175, 55, 0.14);
+      transform-style: preserve-3d;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .card-scene.is-open .card-base { pointer-events: auto; }
+
+    #inner-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      transform: translateZ(10px);
+      border-radius: 18px;
+    }
+
+    .card-arch {
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      border-radius: 155px 155px 14px 14px;
+      pointer-events: none;
+      z-index: 8;
+      transform: translateZ(12px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+    .card-arch-inner {
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(245, 215, 142, 0.38);
+      border-radius: 148px 148px 10px 10px;
+    }
+    .card-scene.is-open .card-arch { transform: translateZ(22px); }
+
+    .crest-layer {
+      position: absolute;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transform: translateZ(6px) scale(0.85);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.6s ease 0.2s;
+    }
+    .card-scene.is-open .crest-layer { opacity: 1; transform: translateZ(38px) scale(1); }
+
+    .rose-top-r { top: 12px; right: 16px; width: 42px; height: 42px; }
+    .rose-top-l { top: 12px; left: 16px; width: 42px; height: 42px; }
+    .rings-top { top: 8px; left: 50%; transform: translateX(-50%) translateZ(6px) scale(0.85); width: 120px; height: 44px; }
+    .card-scene.is-open .rings-top { transform: translateX(-50%) translateZ(38px) scale(1); }
+    .rose-bot-r { bottom: 8px; right: 8px; width: 64px; height: 64px; }
+    .rose-bot-l { bottom: 8px; left: 8px; width: 64px; height: 64px; }
+
+    .rose-sway { transform-origin: bottom center; animation: roseSway 4.8s ease-in-out infinite; }
+    .rose-sway-delay { transform-origin: bottom center; animation: roseSway 5.5s ease-in-out 0.8s infinite; }
+    @keyframes roseSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .pop-layer-1, .pop-layer-2, .pop-layer-3 { position: relative; z-index: 25; }
+
+    .pop-layer-1 {
+      padding-top: 30px;
+      transform: translateZ(6px);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.55s ease 0.15s;
+    }
+    .pop-layer-2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 4px 0;
+      transform: translateZ(8px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.65s ease 0.25s;
+    }
+    .pop-layer-3 {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 4px;
+      transform: translateZ(8px);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.7s ease 0.35s;
+    }
+
+    .card-scene.is-open .pop-layer-1 { transform: translateZ(36px); opacity: 1; }
+    .card-scene.is-open .pop-layer-2 { transform: translateZ(68px) scale(1); opacity: 1; }
+    .card-scene.is-open .pop-layer-3 { transform: translateZ(48px); opacity: 1; }
+
+    .bismillah { margin: 0; font-size: 15px; font-weight: 700; color: #fde68a; }
+    .dua { margin: 2px 0 0; font-size: 12px; color: rgba(254, 243, 199, 0.9); }
+    .invite-sub { margin: 2px 0 0; font-size: 11px; color: #d6d3d1; }
+
+    .initial-letter {
+      margin: 0;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .amp-orbit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+      color: #fde68a;
+    }
+    .amp-orbit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(245, 215, 142, 0.75);
+      animation: spinSlow 10s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .cd-box {
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 4px 2px;
+    }
+    .cd-val { font-size: 14px; font-weight: 700; color: #fde68a; }
+    .cd-lbl { font-size: 9px; color: #a8a29e; }
+
+    .date-box {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .date-main { margin: 0; font-size: 13px; font-weight: 700; color: #fde68a; }
+    .date-sub { margin: 2px 0 0; font-size: 11px; color: #e7e5e4; }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fbbf24, #eab308, #d97706);
+      color: #1c1917;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .map-btn:active { transform: scale(0.97); }
+
+    /* Double 3D Doors */
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(155deg, #1d1a17 0%, #0d0c0c 55%, #050506 100%);
+      border: 2px solid #d4af37;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .door-right {
+      right: 0;
+      border-radius: 0 20px 20px 0;
+      transform-origin: right center;
+      transform: translateZ(18px) rotateY(0deg);
+      border-left: 1.5px solid rgba(212, 175, 55, 0.8);
+    }
+    .door-left {
+      left: 0;
+      border-radius: 20px 0 0 20px;
+      transform-origin: left center;
+      transform: translateZ(18px) rotateY(0deg);
+      border-right: 1.5px solid rgba(212, 175, 55, 0.8);
+    }
+    .card-scene.is-open .door-right { transform: translateZ(18px) rotateY(144deg); pointer-events: none; }
+    .card-scene.is-open .door-left { transform: translateZ(18px) rotateY(-144deg); pointer-events: none; }
+
+    .door-pattern {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 10px;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .clasp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(34px);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fcf6ba 0%, #d4af37 45%, #78520d 100%);
+      border: 3px solid #fef3c7;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85), inset 0 2px 8px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      will-change: transform, opacity;
+    }
+    .clasp-title { font-size: 22px; font-weight: 700; color: #1c1917; line-height: 1.1; }
+    .clasp-sub { font-size: 10px; font-weight: 700; color: #292524; margin-top: 2px; }
+    .card-scene.is-open .clasp {
+      opacity: 0;
+      transform: translate(-50%, -50%) translateZ(60px) scale(0.35) rotate(30deg);
+      pointer-events: none;
+    }
+
+    .footer-bar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 4px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-row { display: flex; align-items: center; gap: 10px; }
+    .btn-primary {
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fbbf24, #d97706);
+      color: #1c1917;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.3);
+    }
+    .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(28, 25, 23, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .hint-text { margin: 0; font-size: 11px; color: #a8a29e; text-align: center; }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+
+  <main class="stage-container" id="stage">
+    <div class="tilt-wrapper auto-float" id="tilt-wrapper">
+      <div id="card-scene" class="card-scene">
+
+        <div class="card-base">
+          <canvas id="inner-fx-canvas"></canvas>
+          <div class="card-arch"><div class="card-arch-inner"></div></div>
+
+          <svg class="crest-layer rose-top-r" viewBox="0 0 48 48" fill="none">
+            <g class="rose-sway">
+              <circle cx="24" cy="24" r="10" fill="#9f1239" stroke="#f5d78e" stroke-width="1.2"/>
+              <circle cx="24" cy="24" r="6" fill="#e11d48"/>
+              <circle cx="24" cy="24" r="2.5" fill="#fcf6ba"/>
+            </g>
+          </svg>
+          <svg class="crest-layer rose-top-l" viewBox="0 0 48 48" fill="none">
+            <g class="rose-sway-delay">
+              <circle cx="24" cy="24" r="10" fill="#9f1239" stroke="#f5d78e" stroke-width="1.2"/>
+              <circle cx="24" cy="24" r="6" fill="#e11d48"/>
+              <circle cx="24" cy="24" r="2.5" fill="#fcf6ba"/>
+            </g>
+          </svg>
+          <svg class="crest-layer rings-top" viewBox="0 0 180 64" fill="none">
+            <circle cx="81" cy="26" r="10" stroke="#f5d78e" stroke-width="2.5"/>
+            <circle cx="99" cy="26" r="10" stroke="#d4af37" stroke-width="2.5"/>
+            <polygon points="90,8 93,15 87,15" fill="#fcf6ba"/>
+          </svg>
+
+          <svg class="crest-layer rose-bot-r" viewBox="0 0 80 80" fill="none">
+            <g class="rose-sway">
+              <path d="M14 66 C28 62, 46 48, 62 22 C52 46, 36 62, 14 66Z" fill="#d4af37" fill-opacity="0.45"/>
+              <circle cx="46" cy="46" r="12" fill="#9f1239" stroke="#f5d78e" stroke-width="1.2"/>
+              <circle cx="46" cy="46" r="7.5" fill="#e11d48"/>
+              <circle cx="46" cy="46" r="3" fill="#fcf6ba"/>
+            </g>
+          </svg>
+          <svg class="crest-layer rose-bot-l" style="transform-origin: center;" viewBox="0 0 80 80" fill="none">
+            <g class="rose-sway-delay" transform="scale(-1,1) translate(-80,0)">
+              <path d="M14 66 C28 62, 46 48, 62 22 C52 46, 36 62, 14 66Z" fill="#d4af37" fill-opacity="0.45"/>
+              <circle cx="46" cy="46" r="12" fill="#9f1239" stroke="#f5d78e" stroke-width="1.2"/>
+              <circle cx="46" cy="46" r="7.5" fill="#e11d48"/>
+              <circle cx="46" cy="46" r="3" fill="#fcf6ba"/>
+            </g>
+          </svg>
+
+          <div class="pop-layer-1">
+            <p class="font-amiri bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+            <p class="font-amiri dua">بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+            <p class="invite-sub">يتشرف الأهل بدعوتكم لحضور حفل زفاف</p>
+          </div>
+
+          <div class="pop-layer-2" dir="rtl" style="gap: 12px;">
+            <h1 class="font-amiri initial-letter gold-text" style="font-size: clamp(32px, 8.5vw, 42px);">محمد</h1>
+            <div class="amp-orbit font-amiri">&amp;</div>
+            <h1 class="font-amiri initial-letter gold-text" style="font-size: clamp(32px, 8.5vw, 42px);">شيماء</h1>
+          </div>
+
+          <div class="pop-layer-3">
+            <div class="countdown-grid" dir="ltr">
+              <div class="cd-box"><div id="cd-days" class="cd-val">--</div><div class="cd-lbl">يوم</div></div>
+              <div class="cd-box"><div id="cd-hours" class="cd-val">--</div><div class="cd-lbl">ساعة</div></div>
+              <div class="cd-box"><div id="cd-mins" class="cd-val">--</div><div class="cd-lbl">دقيقة</div></div>
+              <div class="cd-box"><div id="cd-secs" class="cd-val">--</div><div class="cd-lbl">ثانية</div></div>
+            </div>
+
+            <div class="date-box">
+              <p class="date-main">يوم الأحد • ١٧ أكتوبر ٢٠٢٧</p>
+              <p class="date-sub">الساعة الثامنة مساءً (٨:٠٠ م)</p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/wvFaZdFSmme4v2iy7?g_st=aw" target="_blank" rel="noopener noreferrer" class="map-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+              </svg>
+              <span>موقع القاعة على الخريطة</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="door door-right" id="door-r">
+          <div class="door-pattern"></div>
+          <svg width="72" height="160" style="opacity:0.55;" viewBox="0 0 80 180" fill="none">
+            <path d="M70 20 C40 35, 35 65, 55 90 C35 115, 40 145, 70 160" stroke="#d4af37" stroke-width="1.5"/>
+            <circle cx="48" cy="48" r="6" fill="#d4af37" fill-opacity="0.6"/>
+            <circle cx="48" cy="132" r="6" fill="#d4af37" fill-opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="door door-left" id="door-l">
+          <div class="door-pattern"></div>
+          <svg width="72" height="160" style="opacity:0.55; transform:scaleX(-1);" viewBox="0 0 80 180" fill="none">
+            <path d="M70 20 C40 35, 35 65, 55 90 C35 115, 40 145, 70 160" stroke="#d4af37" stroke-width="1.5"/>
+            <circle cx="48" cy="48" r="6" fill="#d4af37" fill-opacity="0.6"/>
+            <circle cx="48" cy="132" r="6" fill="#d4af37" fill-opacity="0.6"/>
+          </svg>
+        </div>
+
+        <div class="clasp" id="clasp-btn">
+          <span class="font-amiri clasp-title" dir="rtl">م &amp; ش</span>
+          <span class="clasp-sub">اضغط للفتح</span>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <div class="btn-row">
+      <button type="button" id="toggle-open-btn" class="btn-primary">افتح الدعوة</button>
+      <button type="button" id="sound-btn" class="btn-secondary">الصوت: تشغيل</button>
+    </div>
+    <p class="hint-text">اضغط على الختم لفتح الدعوة • حرّك إصبعك لمعاينة العمق 3D</p>
+  </footer>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const tiltWrapper = document.getElementById('tilt-wrapper');
+      const cardScene = document.getElementById('card-scene');
+      const toggleBtn = document.getElementById('toggle-open-btn');
+      const soundBtn = document.getElementById('sound-btn');
+      const claspBtn = document.getElementById('clasp-btn');
+      const doorL = document.getElementById('door-l');
+      const doorR = document.getElementById('door-r');
+
+      const isMobile = window.innerWidth < 640;
+      let isOpen = false;
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playChime() {
+        if (!soundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const t = audioCtx.currentTime + i * 0.13;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.08, t + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(t); osc.stop(t + 1.25);
+          });
+        } catch (e) {}
+      }
+
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? 'الصوت: تشغيل' : 'الصوت: صامت';
+      });
+
+      // Countdown
+      const targetTime = new Date('2027-10-17T20:00:00').getTime();
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Smooth 3D Tilt
+      function handleTilt(cx, cy) {
+        const r = stage.getBoundingClientRect();
+        const x = (cx - r.left) / r.width - 0.5;
+        const y = (cy - r.top) / r.height - 0.5;
+        tiltWrapper.classList.remove('auto-float');
+        tiltWrapper.style.transform = `rotateX(${(-y * 18).toFixed(1)}deg) rotateY(${(x * 22).toFixed(1)}deg)`;
+      }
+      function resetTilt() {
+        tiltWrapper.style.transform = '';
+        tiltWrapper.classList.add('auto-float');
+      }
+      stage.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
+      stage.addEventListener('mouseleave', resetTilt);
+      stage.addEventListener('touchmove', (e) => { if (e.touches[0]) handleTilt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      stage.addEventListener('touchend', resetTilt);
+
+      // Single Lightweight Sky & Inner Canvas Engine (Zero Three.js/Tailwind overhead)
+      const skyCanvas = document.getElementById('sky-canvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      const innerCanvas = document.getElementById('inner-fx-canvas');
+      const innerCtx = innerCanvas.getContext('2d');
+
+      let stars = [], petals = [], skyRockets = [], skySparks = [];
+      let innerRockets = [], innerSparks = [], innerPetals = [];
+      let timer = null;
+
+      function resize() {
+        skyCanvas.width = window.innerWidth;
+        skyCanvas.height = window.innerHeight;
+        const rect = innerCanvas.parentElement.getBoundingClientRect();
+        innerCanvas.width = Math.max(260, Math.floor(rect.width));
+        innerCanvas.height = Math.max(380, Math.floor(rect.height));
+      }
+
+      function initParticles() {
+        stars = []; petals = []; innerPetals = [];
+        const sCount = isMobile ? 20 : 38;
+        const pCount = isMobile ? 8 : 14;
+        for (let i = 0; i < sCount; i++) {
+          stars.push({ x: Math.random() * skyCanvas.width, y: Math.random() * skyCanvas.height, r: Math.random() * 1.6 + 0.5, vy: -Math.random() * 0.25 - 0.08, a: Math.random() * 0.5 + 0.25 });
+        }
+        for (let i = 0; i < pCount; i++) {
+          petals.push({ x: Math.random() * skyCanvas.width, y: Math.random() * skyCanvas.height, vy: Math.random() * 0.6 + 0.35, vx: (Math.random() - 0.5) * 0.4, ang: Math.random() * 6.28 });
+          if (i < 8) {
+            innerPetals.push({ x: Math.random() * innerCanvas.width, y: Math.random() * innerCanvas.height, vy: Math.random() * 0.45 + 0.25, vx: (Math.random() - 0.5) * 0.3, ang: Math.random() * 6.28 });
+          }
+        }
+      }
+
+      function launchSky(x) {
+        skyRockets.push({ x: x || skyCanvas.width * (0.2 + Math.random() * 0.6), y: skyCanvas.height + 10, vy: -(6.5 + Math.random() * 2.5), vx: (Math.random() - 0.5) * 1.2, ty: skyCanvas.height * (0.15 + Math.random() * 0.25), gold: Math.random() > 0.35 });
+      }
+      function launchInner() {
+        const w = innerCanvas.width, h = innerCanvas.height;
+        const x = Math.random() > 0.5 ? w * (0.14 + Math.random() * 0.2) : w * (0.66 + Math.random() * 0.2);
+        innerRockets.push({ x, y: h - 10, vy: -(4.8 + Math.random() * 1.6), vx: (Math.random() - 0.5) * 0.5, ty: h * (0.12 + Math.random() * 0.22), gold: Math.random() > 0.4 });
+      }
+      function boom(arr, x, y, gold, count, speedMax) {
+        for (let i = 0; i < count; i++) {
+          const a = (6.283 * i) / count;
+          const s = 0.8 + Math.random() * speedMax;
+          arr.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.9, gold });
+        }
+      }
+
+      function stepFx(ctx, w, h, rockets, sparks, pts, isInner) {
+        ctx.clearRect(0, 0, w, h);
+        if (!isInner) {
+          for (const st of stars) {
+            st.y += st.vy;
+            if (st.y < -5) { st.y = h + 5; st.x = Math.random() * w; }
+            ctx.fillStyle = `rgba(245,215,142,${st.a})`;
+            ctx.fillRect(st.x, st.y, st.r * 2, st.r * 2);
+          }
+        }
+        for (const pt of pts) {
+          pt.x += pt.vx; pt.y += pt.vy; pt.ang += 0.025;
+          if (pt.y > h + 10) { pt.y = -10; pt.x = Math.random() * w; }
+          ctx.save(); ctx.translate(pt.x, pt.y); ctx.rotate(pt.ang);
+          ctx.fillStyle = isInner ? 'rgba(225,29,72,0.32)' : 'rgba(225,29,72,0.45)';
+          ctx.beginPath(); ctx.ellipse(0, 0, 4.5, 2.5, 0, 0, 6.28); ctx.fill();
+          ctx.restore();
+        }
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.x += r.vx; r.y += r.vy; r.vy += 0.1;
+          ctx.fillStyle = '#fcf6ba';
+          ctx.fillRect(r.x, r.y, 3, 3);
+          if (r.y <= r.ty || r.vy >= -0.4) {
+            boom(sparks, r.x, r.y, r.gold, isInner ? 18 : 26, isInner ? 1.8 : 2.8);
+            rockets.splice(i, 1);
+          }
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.015;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.fillStyle = s.gold ? `rgba(252,230,138,${s.life})` : `rgba(251,113,133,${s.life})`;
+          ctx.fillRect(s.x, s.y, 2.6, 2.6);
+        }
+      }
+
+      function loop() {
+        stepFx(skyCtx, skyCanvas.width, skyCanvas.height, skyRockets, skySparks, petals, false);
+        if (isOpen) {
+          stepFx(innerCtx, innerCanvas.width, innerCanvas.height, innerRockets, innerSparks, innerPetals, true);
+        } else {
+          innerCtx.clearRect(0, 0, innerCanvas.width, innerCanvas.height);
+        }
+        requestAnimationFrame(loop);
+      }
+
+      function toggleCard() {
+        isOpen = !isOpen;
+        cardScene.classList.toggle('is-open', isOpen);
+        toggleBtn.textContent = isOpen ? 'إغلاق الدعوة' : 'افتح الدعوة';
+        if (isOpen) {
+          playChime();
+          launchSky(skyCanvas.width * 0.25);
+          setTimeout(() => launchSky(skyCanvas.width * 0.75), 350);
+          setTimeout(() => launchInner(), 300);
+          setTimeout(() => launchInner(), 650);
+          if (timer) clearInterval(timer);
+          timer = setInterval(() => {
+            if (!isOpen) return;
+            if (skyRockets.length < 3) launchSky();
+            if (innerRockets.length < 2) launchInner();
+          }, 2200);
+        } else {
+          if (timer) { clearInterval(timer); timer = null; }
+          innerRockets = []; innerSparks = [];
+        }
+      }
+
+      toggleBtn.addEventListener('click', toggleCard);
+      claspBtn.addEventListener('click', toggleCard);
+      doorL.addEventListener('click', toggleCard);
+      doorR.addEventListener('click', toggleCard);
+      window.addEventListener('resize', resize);
+
+      resize();
+      initParticles();
+      loop();
+    })();
+  </script>
+</body>
+</html>
